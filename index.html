@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Finger Connection System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="title-group">
+        <h1>AI Finger Connection System</h1>
+        <p class="subtitle">Real-time dual-hand fingertip tracking &amp; 5-line connection overlay</p>
+      </div>
+      <div class="controls">
+        <button id="startBtn" class="btn btn-primary" type="button">START CAMERA</button>
+        <button id="stopBtn" class="btn btn-secondary" type="button" disabled>STOP CAMERA</button>
+      </div>
+    </header>
+
+    <section class="status-bar" aria-label="System telemetry">
+      <div class="status-item">
+        <span class="status-label">Camera</span>
+        <span id="cameraStatus" class="status-badge status-idle">Offline</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Hand Detection</span>
+        <span id="handStatus" class="status-badge status-idle">Waiting for camera</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">FPS</span>
+        <span id="fpsCounter" class="status-value">0</span>
+      </div>
+    </section>
+
+    <main class="stage-wrapper">
+      <div id="stage" class="stage">
+        <video id="webcam" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div id="placeholder" class="placeholder">
+          <div class="placeholder-content">
+            <p class="placeholder-title">Camera is stopped</p>
+            <p class="placeholder-text">Click <strong>START CAMERA</strong> and show both hands facing each other to
+              connect corresponding fingertips.</p>
+          </div>
+        </div>
+      </div>
+      <p id="errorBanner" class="error-banner" role="alert" hidden></p>
+    </main>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+
+</html>
